@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crane Pad Shop — Concepts</title>
+<meta name="description" content="Two website redesign concepts for The Crane Pad Shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:#17233a;background:#0e1626;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;
+ background:radial-gradient(60vw 60vw at 20% 0%,#15233a,#0a0e17)}
+h1{font-family:Poppins;font-size:clamp(28px,5vw,44px);color:#fff;letter-spacing:-.02em;text-align:center}
+.sub{color:#9fb0c8;text-align:center;margin:12px 0 36px;max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;max-width:860px;width:100%}
+a.card{display:block;border-radius:20px;overflow:hidden;text-decoration:none;border:1px solid #ffffff1a;background:#121a2b;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-4px);box-shadow:0 24px 60px -24px #000}
+.top{height:150px;display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:22px;color:#fff;position:relative;overflow:hidden}
+.a .top{background:linear-gradient(120deg,#15233a,#1d3356)}
+.b .top{background:linear-gradient(120deg,#0a0e17,#1a1030);box-shadow:inset 0 0 60px #ff6a2b33}
+.pad{width:120px;height:46px;transform:perspective(300px) rotateX(52deg) rotateZ(18deg);border-radius:4px}
+.a .pad{background:linear-gradient(135deg,#ff8a4e,#eb5b1b);box-shadow:0 14px 20px #0006}
+.b .pad{background:linear-gradient(135deg,#ff7a3a,#ff5a1a);box-shadow:0 0 40px #ff6a2b}
+.bd{padding:20px}
+.bd h2{font-family:Poppins;font-size:20px;color:#fff;margin-bottom:6px}
+.bd p{color:#9fb0c8;font-size:14px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:#eb5b1b;color:#fff;font-weight:600;padding:11px 18px;border-radius:10px}
+.note{color:#6c7a92;font-size:13px;margin-top:30px;text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb38f;margin-bottom:10px}
+</style></head>
+<body>
+<span class="tag">The Crane Pad Shop · redesign concepts</span>
+<h1>Two directions to choose from</h1>
+<p class="sub">Both are working demos with real products, search, a pad-size calculator and a basket. Pick the look that fits, then we refine one.</p>
+<div class="cards">
+ <a class="card a" href="a/"><div class="top"><div class="pad"></div></div><div class="bd"><h2>Concept A — Modern &amp; clean</h2><p>Light, simple and professional. A straightforward, trustworthy upgrade.</p><span class="btn">Open Concept A →</span></div></a>
+ <a class="card b" href="b/"><div class="top"><div class="pad"></div></div><div class="bd"><h2>Concept B — Futuristic 3D</h2><p>Dark, premium, with a rotating 3D pad and tilting product cards.</p><span class="btn">Open Concept B →</span></div></a>
+</div>
+<p class="note">Demo concepts with sample content and prices. Not the live shop.</p>
+</body></html>
