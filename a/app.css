@@ -9,3 +9,7 @@
 .modal .ph{position:relative;min-height:300px}
 .modal .ph .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;padding:22px}
 @media(max-width:760px){.card .ph{height:190px}.modal .ph{min-height:240px}}
+/* category tile 3D icon — contained in box */
+.cat .ic{overflow:hidden}
+.cat .ic .catimg{height:84px;width:auto;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 14px #0b1c3322)}
+.cat .ic svg{height:84px;width:auto;max-width:100%}
