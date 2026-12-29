@@ -112,14 +112,14 @@
     const upcoming = D.HIRES.filter(h => ['onhire', 'offhire_due'].includes(h.status))
       .sort((a, b) => new Date(a.end) - new Date(b.end)).slice(0, 5).map(h => {
         const dd = daysBetween(todayISO, h.end);
-        return `<tr data-go="hire/${h.id}"><td class="cust">${esc(h.customer)}</td><td class="muted">${h.ref}</td><td>${fmt(h.end)}</td><td>${dd < 0 ? `<span class="pill s-offhire_due">${Math.abs(dd)}d over</span>` : dd + 'd left'}</td></tr>`;
+        return `<tr data-go="hire/${h.id}"><td class="cust">${esc(h.customer)}<div class="muted">${h.ref}</div></td><td data-label="Ends">${fmt(h.end)}</td><td data-label="Status">${dd < 0 ? `<span class="pill s-offhire_due">${Math.abs(dd)}d over</span>` : dd + 'd left'}</td></tr>`;
       }).join('');
     return `
     <div class="tiles">${tiles}</div>
     <div class="grid2">
       <div>
         <div class="card"><div class="hd"><h3>Upcoming off-hires</h3><a class="act" data-go="hires">View all hires →</a></div>
-          <div class="bd"><table><thead><tr><th>Customer</th><th>Ref</th><th>Ends</th><th>Status</th></tr></thead><tbody>${upcoming}</tbody></table></div></div>
+          <div class="bd"><table><thead><tr><th>Customer</th><th>Ends</th><th>Status</th></tr></thead><tbody>${upcoming}</tbody></table></div></div>
         <div class="card"><div class="hd"><h3>Hire pipeline</h3></div><div class="bd pad">${pipeCounts}</div></div>
       </div>
       <div class="card"><div class="hd"><h3>Needs attention</h3><a class="act" data-go="reminders">All reminders →</a></div><div class="bd pad">${remHtml}</div></div>
@@ -138,11 +138,11 @@
     const list = D.HIRES.filter(h => hireFilter === 'all' || h.status === hireFilter)
       .sort((a, b) => new Date(b.created) - new Date(a.created));
     const rows = list.map(h => `<tr data-go="hire/${h.id}">
-      <td class="muted">${h.ref}</td><td class="cust">${esc(h.customer)}</td>
-      <td>${esc(itemsText(h))}<div class="muted">${itemsQty(h)} units</div></td>
-      <td>${fmt(h.start)} – ${fmt(h.end)}</td><td>${gbp(h.value)}</td><td>${pill(h.status)}</td></tr>`).join('');
+      <td class="cust">${esc(h.customer)}<div class="muted">${h.ref}</div></td>
+      <td data-label="Equipment">${esc(itemsText(h))}<div class="muted">${itemsQty(h)} units</div></td>
+      <td data-label="Period">${fmt(h.start)} – ${fmt(h.end)}</td><td data-label="Value">${gbp(h.value)}</td><td data-label="Status">${pill(h.status)}</td></tr>`).join('');
     return `<div class="filters">${chips}</div>
-      <div class="card"><div class="bd"><table><thead><tr><th>Ref</th><th>Customer</th><th>Equipment</th><th>Hire period</th><th>Value</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      <div class="card"><div class="bd"><table><thead><tr><th>Customer</th><th>Equipment</th><th>Hire period</th><th>Value</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   };
 
   V.hire = (id) => {
@@ -192,9 +192,9 @@
   V.customers = () => {
     const rows = customers().map(c => `<tr>
       <td class="cust">${esc(c.name)}<div class="muted">${esc(c.contact)}</div></td>
-      <td>${c.hires}</td><td>${c.active}</td><td>${gbp(c.value)}</td>
-      <td>${daysBetween(todayISO, c.insuranceExpiry) <= 14 ? '<span class="tag expiring">Exp ' + fmt(c.insuranceExpiry) + '</span>' : fmt(c.insuranceExpiry)}</td>
-      <td>${c.credit === 'ok' ? '<span class="tag done">Approved</span>' : c.credit === 'checking' ? '<span class="tag inprogress">Checking</span>' : '<span class="tag sent">New</span>'}</td></tr>`).join('');
+      <td data-label="Hires">${c.hires}</td><td data-label="Active">${c.active}</td><td data-label="Total value">${gbp(c.value)}</td>
+      <td data-label="Insurance">${daysBetween(todayISO, c.insuranceExpiry) <= 14 ? '<span class="tag expiring">Exp ' + fmt(c.insuranceExpiry) + '</span>' : fmt(c.insuranceExpiry)}</td>
+      <td data-label="Credit">${c.credit === 'ok' ? '<span class="tag done">Approved</span>' : c.credit === 'checking' ? '<span class="tag inprogress">Checking</span>' : '<span class="tag sent">New</span>'}</td></tr>`).join('');
     return `<div class="card"><div class="bd"><table><thead><tr><th>Customer</th><th>Hires</th><th>Active</th><th>Total value</th><th>Insurance</th><th>Credit</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   };
 
@@ -203,8 +203,8 @@
       const avail = e.total - e.onHire - e.maint;
       const util = Math.round(e.onHire / e.total * 100);
       return `<tr><td class="cust">${esc(e.name)}<div class="muted">${e.cat} · ${gbp(e.rate)}/day</div></td>
-        <td>${e.total}</td><td><b style="color:var(--ok)">${avail}</b></td><td>${e.onHire}</td><td>${e.maint || '—'}</td>
-        <td style="width:150px"><div class="bartrack"><div class="barfill ${util > 80 ? '' : 'bl'}" style="width:${util}%"></div></div><div class="util">${util}% utilised</div></td></tr>`;
+        <td data-label="Total">${e.total}</td><td data-label="Available"><b style="color:var(--ok)">${avail}</b></td><td data-label="On hire">${e.onHire}</td><td data-label="Maint.">${e.maint || '—'}</td>
+        <td data-label="Utilisation" style="width:150px"><div class="bartrack"><div class="barfill ${util > 80 ? '' : 'bl'}" style="width:${util}%"></div></div><div class="util">${util}% utilised</div></td></tr>`;
     }).join('');
     return `<div class="card"><div class="bd"><table><thead><tr><th>Equipment</th><th>Total</th><th>Available</th><th>On hire</th><th>Maint.</th><th>Utilisation</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   };
